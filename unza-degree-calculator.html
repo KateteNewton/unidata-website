@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNZA Degree Classification Calculator | UniData</title>
+    <meta name="description" content="Estimate your University of Zambia GPA and degree classification using your final course grades, credits and UNZA grade point values.">
+    <meta name="keywords" content="UNZA degree calculator, UNZA GPA calculator, University of Zambia, degree classification, grade point value">
+    <meta name="author" content="UniData">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#00236f">
+    <link rel="canonical" href="https://unidatazm.com/unza-degree-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UniData">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="UNZA Degree Classification Calculator | UniData">
+    <meta property="og:description" content="Calculate your UNZA credit-weighted GPA and estimate your graduation class.">
+    <meta property="og:url" content="https://unidatazm.com/unza-degree-calculator.html">
+    <meta property="og:image" content="https://unidatazm.com/images/screenshort.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UNZA Degree Classification Calculator | UniData">
+    <meta name="twitter:description" content="Calculate your UNZA credit-weighted GPA and estimate your graduation class.">
+    <meta name="twitter:image" content="https://unidatazm.com/images/screenshort.jpg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="images/unidata-logo.png">
+    <link rel="apple-touch-icon" href="images/unidata-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: "#f9f9ff",
+                        primary: "#00236f",
+                        "primary-container": "#1e3a8a",
+                        "on-background": "#151c27",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#444651",
+                        "outline-variant": "#c5c5d3",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-container": "#fd761a",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        headline: ["Plus Jakarta Sans"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" }
+                }
+            }
+        };
+    </script>
+    <style>
+        .signature-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #00236f 100%); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .logo-slot { display: flex; align-items: center; justify-content: center; }
+        .logo-slot img { max-height: 56px; width: auto; display: block; }
+        .tabular { font-variant-numeric: tabular-nums; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { overflow-x: hidden; }
+        input.field, select.field {
+            display: block; width: 100%; height: 2.5rem; border: 1px solid #c5c5d3;
+            border-radius: 6px; background-color: #fff; font-size: .9375rem;
+            line-height: 1.25; color: #151c27; padding: 0 .625rem;
+        }
+        input.field:focus, select.field:focus { outline: none; border-color: #00236f; box-shadow: 0 0 0 3px rgba(0,35,111,.15); }
+        input.field::placeholder { color: #8a8c99; }
+        .course-row { border-top: 1px solid #e2e8f8; padding: 1rem 0; }
+        .course-row:first-child { border-top: 0; }
+        .icon-btn { width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #757682; }
+        .icon-btn:hover { color: #ba1a1a; background: #ffdad6; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 8px; font-weight: 700; font-size: .9375rem; }
+        .ref-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+        .ref-table th, .ref-table td { padding: .6rem .75rem; border-bottom: 1px solid #e2e8f8; }
+        .ref-table thead th { font-size: .8125rem; font-weight: 600; color: #444651; text-align: right; border-bottom: 2px solid #00236f; }
+        .ref-table thead th:first-child, .ref-table tbody th { text-align: left; }
+        .ref-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .ref-table th:first-child, .ref-table td:first-child { padding-left: 0; }
+        .ref-table th:last-child, .ref-table td:last-child { padding-right: 0; }
+        .ruler { position: relative; height: 2.75rem; margin-top: .5rem; }
+        .ruler-line { position: absolute; left: 0; right: 0; top: 1rem; height: 2px; background: rgba(255,255,255,.35); }
+        .ruler-tick { position: absolute; top: .625rem; width: 1px; height: .8rem; background: rgba(255,255,255,.55); }
+        .ruler-num { position: absolute; top: 1.6rem; transform: translateX(-50%); font-size: .6875rem; color: rgba(255,255,255,.65); }
+        .ruler-num.edge-l { transform: none; }
+        .ruler-num.edge-r { transform: translateX(-100%); }
+        .ruler-mark { position: absolute; top: .2rem; width: 0; transition: left .35s ease-out; }
+        .ruler-mark::before { content: ""; position: absolute; left: -2px; top: 0; width: 4px; height: 1.6rem; border-radius: 2px; background: #fd761a; }
+        .bands { display: grid; grid-template-columns: 53.6% 11.4% 10% 25%; font-size: .75rem; color: rgba(255,255,255,.55); margin-top: .25rem; }
+        .bands span { border-top: 2px solid transparent; padding-top: .35rem; text-align: center; }
+        .bands span:first-child { text-align: left; }
+        .bands span:last-child { text-align: right; }
+        .bands span.on { color: #fff; font-weight: 700; border-color: #fd761a; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #fd761a; outline-offset: 2px; }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .faq-sign { transform: rotate(45deg); }
+        .faq-sign { transition: transform .2s; }
+        @media (prefers-reduced-motion: reduce) { .ruler-mark, .faq-sign { transition: none; } }
+        @media print {
+            nav, footer, #rules, #faq, #app, .no-print, #mobileBar { display: none !important; }
+            main { padding-top: 0 !important; }
+            .result-panel { background: #fff !important; color: #000 !important; border: 1px solid #000; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UNZA Degree Classification Calculator",
+      "url": "https://unidatazm.com/unza-degree-calculator.html",
+      "description": "An unofficial estimate of a University of Zambia undergraduate GPA and degree classification.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "about": { "@type": "CollegeOrUniversity", "name": "University of Zambia", "alternateName": "UNZA" },
+      "publisher": { "@type": "Organization", "name": "UniData", "url": "https://unidatazm.com/" }
+    }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-orange-100">
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm shadow-blue-900/5 font-headline tracking-tight">
+        <div class="flex justify-between items-center px-4 md:px-8 py-4 max-w-7xl mx-auto">
+            <a class="logo-slot" href="index.html"><img src="images/Vertical%20color.png" alt="UniData logo" width="56" height="56"></a>
+            <div class="hidden lg:flex items-center gap-2 xl:gap-5 whitespace-nowrap">
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="index.html">Home</a>
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="features.html">Features</a>
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="about.html">About Us</a>
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="events.html">Upcoming Events</a>
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="degree-calculator.html">Degree Calculator</a>
+                <a class="text-slate-600 font-medium hover:text-blue-900 transition-all" href="contact.html">Contact</a>
+            </div>
+            <div class="flex items-center gap-2 md:gap-4">
+                <a class="hidden xl:block px-5 py-2 rounded-lg font-semibold text-primary border border-primary/20 hover:bg-blue-50 transition-all" href="https://app.unidatazm.com/" target="_blank" rel="noopener noreferrer">Web Version</a>
+                <a class="hidden md:block signature-gradient text-white px-5 py-2 rounded-lg font-bold" href="https://play.google.com/store/apps/details?id=com.ryzeinc.UniData" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200">
+            <div class="px-4 py-4 space-y-2 max-w-7xl mx-auto">
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="index.html">Home</a>
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="features.html">Features</a>
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="about.html">About Us</a>
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="events.html">Upcoming Events</a>
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="degree-calculator.html">Degree Calculator</a>
+                <a class="block px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-100" href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }));
+    </script>
+
+    <main class="pt-24 md:pt-28 pb-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" class="text-sm text-on-surface-variant mb-6">
+                <a class="hover:text-primary underline-offset-4 hover:underline" href="index.html">Home</a>
+                <span class="mx-1.5" aria-hidden="true">/</span>
+                <span class="text-on-surface" aria-current="page">UNZA degree calculator</span>
+            </nav>
+            <header class="max-w-3xl mb-8 md:mb-10">
+                <h1 class="font-headline font-extrabold text-primary tracking-tight leading-tight text-3xl sm:text-4xl lg:text-[2.75rem]">UNZA degree classification calculator</h1>
+                <p class="mt-4 text-base sm:text-lg text-on-surface-variant leading-relaxed">Enter each course and its final recorded grade to estimate your credit-weighted GPA and graduation class using UNZA's grade points and classification thresholds.</p>
+                <p class="mt-3 text-sm text-on-surface-variant">School rules can differ. Choose the applicable pass mark and confirm your course grades, sub-minimum requirements and graduation GPA rules with your School.</p>
+            </header>
+
+            <section id="calculator" aria-label="UNZA degree calculator" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_21rem] gap-6 lg:gap-8 items-start">
+                <div class="min-w-0">
+                    <div class="bg-white border border-outline-variant/70 rounded-xl">
+                        <div class="flex flex-wrap items-baseline justify-between gap-3 px-4 sm:px-6 pt-5 pb-3">
+                            <h2 class="font-headline text-lg font-bold text-primary">Your courses</h2>
+                            <p id="courseSummary" class="text-sm text-on-surface-variant" aria-live="polite">No grades yet</p>
+                        </div>
+                        <p class="px-4 sm:px-6 text-sm text-on-surface-variant leading-relaxed">Select the final grade recorded for each course. Use 30 credits for a full course and 15 for a half course, or enter the credit value shown by your programme.</p>
+                        <div class="mx-4 sm:mx-6 mt-4 p-4 rounded-lg bg-surface-container-low grid grid-cols-1 gap-4">
+                            <label class="text-sm font-semibold text-on-surface" for="passMark">School pass mark
+                                <select id="passMark" class="field mt-1">
+                                    <option value="40">40% pass-mark school</option>
+                                    <option value="50">50% pass-mark school</option>
+                                </select>
+                            </label>
+                            <label class="sm:col-span-2 flex items-start gap-2 text-sm text-on-surface-variant">
+                                <input id="excludeFirstYear" type="checkbox" class="mt-1 rounded border-outline-variant text-primary focus:ring-primary">
+                                <span>Exclude Year 1 courses from the graduation GPA where my programme requires this.</span>
+                            </label>
+                        </div>
+                        <div class="px-4 sm:px-6 mt-3">
+                            <div class="hidden md:grid md:grid-cols-5 gap-3 text-xs font-semibold text-on-surface-variant pb-2 border-b border-outline-variant/60" aria-hidden="true">
+                                <span>Final grade</span><span>Credits</span><span>Study year</span><span>Record type</span><span>GPV</span>
+                            </div>
+                            <div id="courseRows"></div>
+                        </div>
+                        <div class="no-print flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-outline-variant/60 bg-surface-container-low/60 rounded-b-xl">
+                            <button type="button" id="addCourse" class="btn bg-white border border-primary/30 text-primary hover:border-primary">
+                                <span class="material-symbols-outlined text-xl" aria-hidden="true">add</span> Add a course
+                            </button>
+                            <p class="text-xs text-on-surface-variant max-w-xs">Results update as you enter course information.</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs leading-relaxed text-on-surface-variant">Use the final grade recorded by your School. This calculator does not independently check course-level sub-minimum requirements.</p>
+                </div>
+
+                <aside id="result" class="lg:sticky lg:top-24 scroll-mt-24" aria-live="polite">
+                    <div class="result-panel bg-primary text-white rounded-xl p-5 sm:p-6">
+                        <p class="text-sm text-white/70">Estimated degree class</p>
+                        <p id="classLabel" class="font-headline font-extrabold text-[2.5rem] leading-none mt-2 mb-5">–</p>
+                        <dl class="grid grid-cols-3 gap-3 border-t border-white/20 pt-4">
+                            <div><dt class="text-xs text-white/65">GPA</dt><dd id="gpa" class="font-headline text-2xl font-bold tabular mt-0.5">–</dd></div>
+                            <div><dt class="text-xs text-white/65">Credits</dt><dd id="totalCredits" class="font-headline text-2xl font-bold tabular mt-0.5">0</dd></div>
+                            <div><dt class="text-xs text-white/65">Courses</dt><dd id="courseCount" class="font-headline text-2xl font-bold tabular mt-0.5">0</dd></div>
+                        </dl>
+                        <p id="creditBreakdown" class="text-xs text-white/65 mt-2">GPA credits exclude S grades.</p>
+                        <div class="ruler" aria-hidden="true">
+                            <div class="ruler-line"></div>
+                            <div class="ruler-tick" style="left:0"></div><div class="ruler-tick" style="left:53.6%"></div><div class="ruler-tick" style="left:65%"></div><div class="ruler-tick" style="left:75%"></div><div class="ruler-tick" style="left:calc(100% - 1px)"></div>
+                            <span class="ruler-num edge-l" style="left:0">0</span><span class="ruler-num" style="left:53.6%">2.68</span><span class="ruler-num" style="left:65%">3.25</span><span class="ruler-num" style="left:75%">3.75</span><span class="ruler-num edge-r" style="left:100%">5</span>
+                            <div id="scalePointer" class="ruler-mark" style="left:0%"></div>
+                        </div>
+                        <div class="bands" id="bands" aria-hidden="true">
+                            <span data-band="Pass">Pass</span><span data-band="Credit">Credit</span><span data-band="Merit">Merit</span><span data-band="Distinction">Distinction</span>
+                        </div>
+                        <p id="incompleteWarn" class="hidden mt-4 text-sm text-white bg-white/10 border-l-2 border-orange-400 pl-3 py-2 pr-2"></p>
+                        <p id="nextStep" class="mt-4 text-sm leading-relaxed text-white/85">Select a final course grade and enter its credits to see your result.</p>
+                        <div class="no-print grid grid-cols-2 gap-2 mt-5">
+                            <button type="button" id="printBtn" class="btn bg-white text-primary hover:bg-white/90">Print or save</button>
+                            <button type="button" id="resetBtn" class="btn border border-white/40 text-white hover:bg-white/10">Clear all</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">Unofficial estimate only. UNZA and your School determine the official GPA, eligible credits and degree class.</p>
+                </aside>
+            </section>
+        </div>
+
+        <section id="rules" class="mt-16 md:mt-24 border-t border-outline-variant/60 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <h2 class="font-headline text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">How this UNZA estimate works</h2>
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+                    <div>
+                        <ol class="space-y-4 text-on-surface leading-relaxed list-decimal pl-5 marker:text-primary marker:font-bold">
+                            <li>Enter the final grade recorded for each course. The calculator uses the UNZA grade point value (GPV) for that grade.</li>
+                            <li>GPA = sum of (credits × GPV) ÷ GPA-counted credits.</li>
+                            <li>Satisfactory (S) courses are omitted from both sides of the GPA calculation. Failed, repeated and administrative-code credits remain in the denominator at 0 GPV.</li>
+                            <li>The calculator estimates the classification from your cumulative GPA. Mark Year 1 courses and enable the exclusion option if your programme excludes them.</li>
+                        </ol>
+                        <table class="ref-table mt-8">
+                            <caption class="sr-only">UNZA degree classification GPA thresholds</caption>
+                            <thead><tr><th scope="col">Classification</th><th scope="col">Cumulative GPA</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row" class="font-semibold text-primary">Distinction</th><td>3.75 and above</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">Merit</th><td>3.25–3.74</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">Credit</th><td>2.68–3.24</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">Pass</th><td>Below 2.68</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <table class="ref-table">
+                            <caption class="text-left text-sm text-on-surface-variant pb-3">Percentage ranges and grade point values</caption>
+                            <thead><tr><th scope="col">Final grade</th><th scope="col">GPV</th><th scope="col">Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row" class="font-semibold text-primary">A+ · 90–100%</th><td>5.00</td><td>Distinction</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">A · 80–89%</th><td>4.00</td><td>Distinction</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">B+ · 70–79%</th><td>3.50</td><td>Meritorious</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">B · 60–69%</th><td>3.00</td><td>Credit</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">C+ · 50–59%</th><td>2.37</td><td>Pass in 50% schools</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">C · 40–49% (40% school)</th><td>1.00</td><td>Pass in 40% schools</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">D+ · 35–39% (45–49% in some 50% schools)</th><td>0.00</td><td>Bare fail</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">D · below 35%</th><td>0.00</td><td>Clear fail</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">S · satisfactory</th><td>1.00</td><td>Excluded from GPA</td></tr>
+                                <tr><th scope="row" class="font-semibold text-primary">NE / LT / DF / WP / IN</th><td>0.00</td><td>Administrative / incomplete</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-3 text-sm text-on-surface-variant">In 50% pass-mark programmes, marks below 50% do not pass; 40–49% may be treated as a bare fail eligible for a supplementary. Grade names can vary by School.</p>
+                    </div>
+                </div>
+                <div class="mt-10 p-5 rounded-xl bg-surface-container-low">
+                    <h3 class="font-headline font-bold text-primary">Repeats, supplementary exams and credits</h3>
+                    <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">A passed supplementary is recorded at the minimum passing grade selected for your School (C / 1.00 for a 40% pass mark or C+ / 2.37 for a 50% pass mark). A course passed on repeat earns its credits but is counted at 0.00 GPV here, as described in the supplied rules. A full course is commonly 30 credits and a half course 15 credits; enter your official course credit value.</p>
+                    <p class="mt-2 text-sm text-on-surface-variant leading-relaxed">Sub-minimum requirements, eligibility for supplementary exams, repeated-course treatment and Year 1 exclusions may depend on School, programme and year. Verify these rules with UNZA before relying on an estimate.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-20">
+            <h2 class="font-headline text-2xl sm:text-3xl font-extrabold text-primary tracking-tight mb-4">Questions</h2>
+            <div class="border-t border-outline-variant/70">
+                <details class="border-b border-outline-variant/70">
+                    <summary class="flex items-start justify-between gap-4 py-4 font-semibold text-on-surface">How is my GPA calculated?<span class="faq-sign text-primary text-xl leading-none" aria-hidden="true">+</span></summary>
+                    <p class="pb-5 text-on-surface-variant leading-relaxed">Multiply each GPA-counted course's credits by its GPV, add those values, then divide by GPA-counted credits. Satisfactory (S) courses are excluded. The displayed GPA is rounded to two decimal places.</p>
+                </details>
+                <details class="border-b border-outline-variant/70">
+                    <summary class="flex items-start justify-between gap-4 py-4 font-semibold text-on-surface">Which pass mark should I select?<span class="faq-sign text-primary text-xl leading-none" aria-hidden="true">+</span></summary>
+                    <p class="pb-5 text-on-surface-variant leading-relaxed">Choose 40% or 50% according to your School and course. In a 50% pass-mark programme, a C grade (in the 40–49% band) does not pass and is counted as 0.00 GPV here. Check your programme handbook for exact grade names and sub-minimum requirements.</p>
+                </details>
+                <details class="border-b border-outline-variant/70">
+                    <summary class="flex items-start justify-between gap-4 py-4 font-semibold text-on-surface">What does the repeat option do?<span class="faq-sign text-primary text-xl leading-none" aria-hidden="true">+</span></summary>
+                    <p class="pb-5 text-on-surface-variant leading-relaxed">A repeated course is included in GPA credits at 0.00 GPV, but its credits are shown as earned because the supplied rules describe a course passed on repeat. Confirm how your School records repeats.</p>
+                </details>
+                <details class="border-b border-outline-variant/70">
+                    <summary class="flex items-start justify-between gap-4 py-4 font-semibold text-on-surface">Is this an official UNZA result?<span class="faq-sign text-primary text-xl leading-none" aria-hidden="true">+</span></summary>
+                    <p class="pb-5 text-on-surface-variant leading-relaxed">No. This is an estimate based on the grading information provided. UNZA determines your official grades, GPA and degree classification.</p>
+                </details>
+            </div>
+        </section>
+
+        <section id="app" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 md:mt-20">
+            <div class="bg-primary text-white rounded-xl px-5 py-6 sm:px-8 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div>
+                    <h2 class="font-headline text-xl sm:text-2xl font-bold">Need another university's calculator?</h2>
+                    <p class="mt-1 text-white/80">Return to the university selector to choose your calculator.</p>
+                </div>
+                <a class="btn bg-white text-primary hover:bg-white/90 shrink-0" href="degree-calculator.html">Choose university</a>
+            </div>
+        </section>
+    </main>
+
+    <a id="mobileBar" href="#result" class="no-print lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-primary text-white rounded-xl shadow-lg px-4 py-3 flex items-center justify-between gap-3 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <span id="mbClass" class="font-headline font-extrabold text-lg">–</span>
+        <span class="text-right text-sm tabular leading-tight"><span id="mbGpa" class="font-bold">– GPA</span><span id="mbCredits" class="block text-xs text-white/70">0 credits</span></span>
+    </a>
+    <footer class="w-full border-t border-slate-200 bg-slate-50 font-['Inter'] text-sm leading-relaxed">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 px-8 py-12 max-w-7xl mx-auto">
+            <div class="col-span-2">
+                <div class="text-xl font-bold text-blue-900 mb-4">UniData</div>
+                <p class="text-slate-500 mb-6 max-w-xs">The premier academic platform for students in Zambia, bridging the gap between resources and success.</p>
+            </div>
+            <div><h2 class="font-bold text-blue-900 mb-4">Quick Links</h2><ul class="space-y-2">
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="index.html">Home</a></li>
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="features.html">Features</a></li>
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="degree-calculator.html">Degree Calculator</a></li>
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="about.html">About</a></li>
+            </ul></div>
+            <div><h2 class="font-bold text-blue-900 mb-4">Resources</h2><ul class="space-y-2">
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="disclaimer.html">Disclaimer</a></li>
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="privacy.html">Privacy Policy</a></li>
+                <li><a class="text-slate-500 hover:text-teal-500 block" href="terms.html">Terms of Service</a></li>
+            </ul></div>
+            <div class="col-span-2"><h2 class="font-bold text-blue-900 mb-4">Get UniData</h2><p class="text-slate-500 mb-4">Study resources and tools for students in Zambia.</p>
+                <a class="inline-flex px-4 py-2 rounded-lg bg-primary text-white font-bold" href="https://play.google.com/store/apps/details?id=com.ryzeinc.UniData" target="_blank" rel="noopener noreferrer">Google Play</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 py-6 border-t border-slate-200 text-center text-slate-400">© 2026 UniData | Powered by RyzeInc</div>
+    </footer>
+    <script>
+    (() => {
+        'use strict';
+        const PASS_GPVS = { 40: 1, 50: 2.37 };
+        const CLASSIFICATIONS = [
+            { name: 'Distinction', min: 3.75 },
+            { name: 'Merit', min: 3.25 },
+            { name: 'Credit', min: 2.68 },
+            { name: 'Pass', min: 0 }
+        ];
+        const statuses = [
+            ['regular', 'Recorded final grade'],
+            ['supplementary', 'Supplementary pass'],
+            ['repeat', 'Passed on repeat (0 GPV)'],
+            ['S', 'S · Satisfactory'],
+            ['NE', 'NE · Not examined'],
+            ['LT', 'LT · Left without permission'],
+            ['DF', 'DF · Deferred exam'],
+            ['WP', 'WP · Left with permission'],
+            ['IN', 'IN · Incomplete']
+        ];
+        const rowsEl = document.getElementById('courseRows');
+        const state = { courses: [{ name: '', grade: '', credits: '30', year: '', status: 'regular' }] };
+        const $ = id => document.getElementById(id);
+        const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[char]));
+        const fmt = value => (Math.round(value * 100) / 100).toFixed(2).replace(/\.00$/, '');
+        const passMark = () => Number($('passMark').value);
+        const GRADE_GPVS = { 'A+': 5, A: 4, 'B+': 3.5, B: 3, 'C+': 2.37, C: 1, 'D+': 0, D: 0 };
+
+        function resultFor(course) {
+            if (course.status === 'supplementary') return { grade: passMark() === 40 ? 'C · supplementary' : 'C+ · supplementary', gpv: PASS_GPVS[passMark()], passed: true };
+            if (course.status === 'repeat') return { grade: 'Repeat', gpv: 0, passed: true };
+            if (course.status === 'S') return { grade: 'S', gpv: 1, passed: true };
+            if (course.status !== 'regular') return { grade: course.status, gpv: 0, passed: false };
+            if (!(course.grade in GRADE_GPVS)) return null;
+            if (course.grade === 'C' && passMark() === 50) return { grade: 'C · below pass mark', gpv: 0, passed: false };
+            const gpv = GRADE_GPVS[course.grade];
+            return { grade: course.grade, gpv, passed: gpv > 0 };
+        }
+
+        function rowHTML(course, index) {
+            const result = resultFor(course);
+            const years = ['<option value="">Year —</option>'];
+            for (let year = 1; year <= 8; year++) years.push(`<option value="${year}"${String(course.year) === String(year) ? ' selected' : ''}>Year ${year}</option>`);
+            const statusOptions = statuses.map(([value, label]) => `<option value="${value}"${course.status === value ? ' selected' : ''}>${label}</option>`).join('');
+            const markText = result ? result.grade : '—';
+            const gpvText = result ? fmt(result.gpv) : '—';
+            const gradeOptions = [
+                ['A+', 'A+ · 90–100%'], ['A', 'A · 80–89%'], ['B+', 'B+ · 70–79%'],
+                ['B', 'B · 60–69%'], ['C+', 'C+ · 50–59%'], ['C', 'C · 40–49%'],
+                ['D+', 'D+ · 35–39% (45–49% in some 50% schools)'], ['D', 'D · below 35%']
+            ].map(([value, label]) => `<option value="${value}"${course.grade === value ? ' selected' : ''}>${label}</option>`).join('');
+            return `<article class="course-row" data-row="${index}">
+                <div class="flex items-center gap-2 mb-3">
+                    <label class="sr-only" for="course-${index}">Course ${index + 1} name or code</label>
+                    <input id="course-${index}" data-field="name" type="text" maxlength="60" autocomplete="off" value="${escapeHTML(course.name)}" placeholder="Course ${index + 1}, e.g. BIO 101" class="field font-semibold">
+                    <button type="button" data-remove class="icon-btn no-print shrink-0" aria-label="Remove course ${index + 1}"><span class="material-symbols-outlined text-xl" aria-hidden="true">close</span></button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    <label class="text-xs font-semibold text-on-surface-variant">Final grade
+                        <select data-field="grade" class="field mt-1" ${course.status !== 'regular' ? 'disabled' : ''}>
+                            <option value="">Select grade</option>${gradeOptions}
+                        </select>
+                    </label>
+                    <label class="text-xs font-semibold text-on-surface-variant">Credits
+                        <input data-field="credits" type="number" min="0.1" max="300" step="0.1" inputmode="decimal" value="${escapeHTML(course.credits)}" class="field mt-1 tabular">
+                    </label>
+                    <label class="text-xs font-semibold text-on-surface-variant">Study year
+                        <select data-field="year" class="field mt-1">${years.join('')}</select>
+                    </label>
+                    <label class="text-xs font-semibold text-on-surface-variant">Course record
+                        <select data-field="status" class="field mt-1">${statusOptions}</select>
+                    </label>
+                    <div class="text-xs font-semibold text-on-surface-variant">Calculated result
+                        <p class="mt-1 min-h-10 flex flex-col justify-center text-sm font-bold text-primary tabular" data-grade>${markText}<span class="text-xs font-medium text-on-surface-variant">GPV ${gpvText}</span></p>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        function renderRows() {
+            rowsEl.innerHTML = state.courses.map(rowHTML).join('');
+        }
+
+        function activeCourse(course) {
+            return course.name.trim() !== '' || course.grade !== '' ||
+                course.status !== 'regular' || course.credits !== '30' || course.year !== '';
+        }
+
+        function calculate() {
+            let weightedPoints = 0;
+            let gpaCredits = 0;
+            let earnedCredits = 0;
+            let includedCourses = 0;
+            let incomplete = 0;
+            let excludedYearOneCredits = 0;
+            const excludeYearOne = $('excludeFirstYear').checked;
+            const ungradedRows = [];
+
+            state.courses.forEach((course, index) => {
+                if (!activeCourse(course)) return;
+                const credits = Number(course.credits);
+                if (!Number.isFinite(credits) || credits <= 0 || credits > 300) {
+                    incomplete++;
+                    ungradedRows.push(index);
+                    return;
+                }
+                if (excludeYearOne && course.year === '1') {
+                    excludedYearOneCredits += credits;
+                    return;
+                }
+                const result = resultFor(course);
+                if (!result) {
+                    incomplete++;
+                    ungradedRows.push(index);
+                    return;
+                }
+                includedCourses++;
+                if (result.passed) earnedCredits += credits;
+                if (course.status === 'S') return;
+                weightedPoints += credits * result.gpv;
+                gpaCredits += credits;
+            });
+
+            const gpa = gpaCredits ? weightedPoints / gpaCredits : null;
+            const classification = gpa === null ? null : CLASSIFICATIONS.find(item => gpa >= item.min);
+            $('gpa').textContent = gpa === null ? '–' : gpa.toFixed(2);
+            $('totalCredits').textContent = fmt(gpaCredits);
+            $('courseCount').textContent = String(includedCourses);
+            $('creditBreakdown').textContent = `${fmt(earnedCredits)} credits earned · ${fmt(gpaCredits)} GPA credits${excludedYearOneCredits ? ` · ${fmt(excludedYearOneCredits)} Year 1 credits excluded` : ''}`;
+            $('classLabel').textContent = classification ? classification.name : '–';
+            $('scalePointer').style.left = `${Math.min(100, Math.max(0, ((gpa || 0) / 5) * 100))}%`;
+            document.querySelectorAll('#bands [data-band]').forEach(band => band.classList.toggle('on', Boolean(classification && band.dataset.band === classification.name)));
+
+            const incompleteWarn = $('incompleteWarn');
+            incompleteWarn.classList.toggle('hidden', incomplete === 0);
+            incompleteWarn.textContent = incomplete ? `${incomplete} course${incomplete === 1 ? ' has' : 's have'} a missing final grade or invalid credits and ${incomplete === 1 ? 'is' : 'are'} not counted.` : '';
+            const gradedRows = includedCourses;
+            $('courseSummary').textContent = gradedRows ? `${gradedRows} course${gradedRows === 1 ? '' : 's'} counted · ${fmt(gpaCredits)} GPA credits` : (incomplete ? `${incomplete} course${incomplete === 1 ? '' : 's'} need more information` : 'No grades yet');
+
+            if (!classification) {
+                $('nextStep').textContent = 'Select a final course grade and enter its credits to see your result.';
+            } else if (incomplete) {
+                $('nextStep').textContent = 'Select the remaining final grades and check the course credit values for a more accurate estimate.';
+            } else if (classification.name === 'Distinction') {
+                $('nextStep').textContent = 'Your current GPA is within the Distinction range (3.75 and above).';
+            } else {
+                const nextClass = CLASSIFICATIONS[CLASSIFICATIONS.indexOf(classification) - 1];
+                $('nextStep').textContent = `A GPA of ${nextClass.min.toFixed(2)} is needed for ${nextClass.name}.`;
+            }
+            $('mbClass').textContent = classification ? classification.name : 'No result yet';
+            $('mbGpa').textContent = gpa === null ? '– GPA' : `${gpa.toFixed(2)} GPA`;
+            $('mbCredits').textContent = `${fmt(gpaCredits)} GPA credits`;
+
+            ungradedRows.forEach(index => {
+                const gradeEl = rowsEl.querySelector(`[data-row="${index}"] [data-grade]`);
+                if (gradeEl) gradeEl.innerHTML = 'Incomplete<span class="text-xs font-medium text-on-surface-variant">Not counted</span>';
+            });
+        }
+
+        function updateRow(index) {
+            const row = rowsEl.querySelector(`[data-row="${index}"]`);
+            const result = resultFor(state.courses[index]);
+            const gradeEl = row && row.querySelector('[data-grade]');
+            if (!gradeEl) return;
+            gradeEl.innerHTML = result
+                ? `${result.grade}<span class="text-xs font-medium text-on-surface-variant">GPV ${fmt(result.gpv)}</span>`
+                : '—<span class="text-xs font-medium text-on-surface-variant">GPV —</span>';
+        }
+
+        rowsEl.addEventListener('input', event => {
+            const field = event.target.dataset.field;
+            const row = event.target.closest('[data-row]');
+            if (!field || !row) return;
+            const index = Number(row.dataset.row);
+            state.courses[index][field] = event.target.value;
+            updateRow(index);
+            calculate();
+        });
+        rowsEl.addEventListener('change', event => {
+            const field = event.target.dataset.field;
+            const row = event.target.closest('[data-row]');
+            if (!field || !row) return;
+            const index = Number(row.dataset.row);
+            state.courses[index][field] = event.target.value;
+            if (field === 'status') {
+                renderRows();
+                calculate();
+                return;
+            }
+            updateRow(index);
+            calculate();
+        });
+        rowsEl.addEventListener('click', event => {
+            if (!event.target.closest('[data-remove]')) return;
+            const row = event.target.closest('[data-row]');
+            state.courses.splice(Number(row.dataset.row), 1);
+            if (!state.courses.length) state.courses.push({ name: '', grade: '', credits: '30', year: '', status: 'regular' });
+            renderRows();
+            calculate();
+        });
+        $('addCourse').addEventListener('click', () => {
+            if (state.courses.length >= 60) return;
+            state.courses.push({ name: '', grade: '', credits: '30', year: '', status: 'regular' });
+            renderRows();
+            calculate();
+            rowsEl.querySelector('.course-row:last-child input')?.focus();
+        });
+        $('passMark').addEventListener('change', () => {
+            renderRows();
+            calculate();
+        });
+        $('excludeFirstYear').addEventListener('change', calculate);
+        $('resetBtn').addEventListener('click', () => {
+            if (!confirm('Clear all your courses and grades?')) return;
+            state.courses = [{ name: '', grade: '', credits: '30', year: '', status: 'regular' }];
+            $('passMark').value = '40';
+            $('excludeFirstYear').checked = false;
+            renderRows();
+            calculate();
+        });
+        $('printBtn').addEventListener('click', () => window.print());
+        renderRows();
+        calculate();
+
+        const bar = $('mobileBar');
+        if ('IntersectionObserver' in window) {
+            let calculatorVisible = false;
+            let resultVisible = false;
+            const syncBar = () => {
+                const show = calculatorVisible && !resultVisible;
+                bar.classList.toggle('translate-y-24', !show);
+                bar.classList.toggle('opacity-0', !show);
+                bar.classList.toggle('pointer-events-none', !show);
+            };
+            new IntersectionObserver(([entry]) => { calculatorVisible = entry.isIntersecting; syncBar(); }).observe(rowsEl);
+            new IntersectionObserver(([entry]) => { resultVisible = entry.isIntersecting; syncBar(); }).observe($('result'));
+        }
+    })();
+    </script>
+</body>
+</html>
